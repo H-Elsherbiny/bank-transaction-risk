@@ -54,36 +54,9 @@ class FeaturesBuilder:
             Dataset with daily transaction velocity per customer.
         """
         df = self.df.groupby(["nameOrig", pd.to_datetime(self.df["timestamp"]).dt.date]).size().rename("daily_txn_count").reset_index()
-        df.groupby("nameOrig")["daily_txn_count"].mean().rename("avg_daily_txn_velocity").reset_index()
+        df.drop(columns="timestamp", inplace=True)
+        df = df.groupby("nameOrig")["daily_txn_count"].mean().rename("avg_daily_txn_velocity").reset_index()
         return df
-    
-
-    def rolling_statistics(self, window: str = "24h") -> None:
-
-        # Sort chronologically
-        self.df.sort_values(["nameOrig", "timestamp"], inplace=True)
-
-        # Ensure clean index
-        self.df.reset_index(drop=True, inplace=True)
-
-        rolling = (
-            self.df
-            .groupby("nameOrig")
-            .rolling(window=window, on="timestamp")["amount"]
-        )
-
-        # Compute all rolling features at once
-        rolling_features = rolling.agg(
-            rolling_mean_amount="mean",
-            rolling_sum_amount="sum",
-            rolling_tx_count="count"
-        )
-
-        # Drop group level index, keep row alignment
-        rolling_features = rolling_features.reset_index(level=0, drop=True)
-
-        # Safe join (NO reindexing)
-        self.df = self.df.join(rolling_features)
 
 
     def rolling_statistics(self, rolling_window: int = 24) -> pd.DataFrame:
