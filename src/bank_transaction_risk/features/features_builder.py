@@ -125,10 +125,10 @@ class FeaturesBuilder:
 
     def save_featured_data(self, output_path: str | None = None) -> None:
         """
-        Save the cleaned transaction dataset to disk.
+        Save the featured dataset to disk.
 
-        This method persists the cleaned DataFrame produced by the
-        TransactionCleaner to the specified file path. The output format
+        This method persists the featured DataFrame produced by the
+        FeaturesBuilder to the specified file path. The output format
         is inferred from the file extension.
 
         Parameters
