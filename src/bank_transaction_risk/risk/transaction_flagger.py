@@ -7,6 +7,14 @@ class TransactionFlagger:
     """
 
     def __init__(self, df: pd.DataFrame):
+        """
+        Initialize with a cleaned transaction DataFrame.
+
+        Parameters
+        ----------
+        df : pd.DataFrame
+            Cleaned transaction dataset.
+        """
         self.df = df.copy()
 
 
