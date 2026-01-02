@@ -130,14 +130,9 @@ class FeaturesBuilder:
                 ["nameOrig", "rolling_mean_amount", "rolling_sum_amount", "rolling_std_amount"]].reset_index(drop=True))
 
 
-    def engineer(self, inplace: bool = True) -> pd.DataFrame | None:
+    def engineer(self) -> pd.DataFrame:
         """
         Run the full feature engineering pipeline.
-
-        Parameters
-        ----------
-        inplace : bool, optional
-            save the result dataframe in the same place (default is True).
 
         Returns
         -------
@@ -150,10 +145,9 @@ class FeaturesBuilder:
             .merge(self.daily_transaction_velocity(), on="nameOrig")
             .merge(self.rolling_statistics(), on="nameOrig")
         )
-        if inplace:
-            self.df = df_features
-            return None
-        return df_features
+        
+        self.df = df_features
+        return self.df
 
 
     def save_featured_data(self, output_path: str | None = None) -> None:
