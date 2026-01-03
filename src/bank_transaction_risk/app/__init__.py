@@ -1,3 +1,3 @@
-from .console_app import ConsoleApp
+from .console_app import ConsoleApp, main
 
-__all__ = ["ConsoleApp"]
+__all__ = ["ConsoleApp", "main"]

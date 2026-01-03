@@ -1,4 +1,4 @@
-from bank_transaction_risk import ConsoleApp
+from bank_transaction_risk import main
 
 if __name__ == "__main__":
-    ConsoleApp().run()
+    main()
