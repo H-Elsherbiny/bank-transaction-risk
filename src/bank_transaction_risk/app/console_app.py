@@ -214,7 +214,12 @@ class ConsoleApp:
 
 
 def main():
-    ConsoleApp().run()
+    app = ConsoleApp()
+    try:
+        app.run()
+    except KeyboardInterrupt:
+        os.system("clear")
+        app.exit_app()
 
 if __name__ == "__main__":
     main()
