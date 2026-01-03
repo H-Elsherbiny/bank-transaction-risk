@@ -71,6 +71,7 @@ bank-transaction-risk/
 
 ### Prerequisites
 
+- Linux 20.04 or higher
 - Python 3.8 or higher
 - pip package manager
 
@@ -84,14 +85,14 @@ bank-transaction-risk/
 
 2. Create a python virtual environment and activate it
    ```bash
-   python -m venv .venv
+   python3 -m venv .venv
    source .venv/bin/activate
    ```
 
 3. Install the package and its dependencies:
    ```bash
-   pip install -r requirements.txt
-   pip install -e .
+   pip3 install -r requirements.txt
+   pip3 install -e .
    ```
 
 ## Usage
@@ -100,7 +101,7 @@ bank-transaction-risk/
 
 Execute the main script:
 ```bash
-python main.py
+python3 main.py
 ```
 
 Or use the installed console script:
