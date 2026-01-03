@@ -112,10 +112,10 @@ class ConsoleApp:
     def load_and_validate(self) -> None:
         print(f"{BLUE}Load Dataset Screen{WHITE}\n\n")
 
-        path = input("Please Enter The Absoluate Path of The Dataset or Leave It Blank: \n")
+        path = input("Please Enter The Absoluate Path of The Dataset or Leave It Blank To Read From This Path (data/raw/raw_data.csv): \n")
         if not path:
             path = Path(__file__).parent.parent.parent.parent / "data" / "raw" / "raw_data.csv"
-        print("Loading dataset...")
+        print("\nLoading dataset...")
 
         try:
             manager = DataManager()
@@ -142,7 +142,7 @@ class ConsoleApp:
             print(f"\n{GREEN}Transactions cleaned successfully{WHITE}")
 
         except Exception as e:
-            print(f"{RED}Error: {e}\nYOU MAY TRY TO RUN THE PREVIOUS STEP(S) {WHITE}")
+            print(f"{RED}YOU NEED TO RUN STEP (1. Load Dataset) FIRST!!{WHITE}")
 
 
     def build_features(self) -> None:
@@ -155,7 +155,7 @@ class ConsoleApp:
             print(f"\n{GREEN}Features generated{WHITE}")
 
         except Exception as e:
-            print(f"{RED}Error: {e}\nYOU MAY TRY TO RUN THE PREVIOUS STEP(S) {WHITE}")
+            print(f"{RED}YOU NEED TO RUN STEP (2. Clean & Validate) FIRST!!{WHITE}")
 
 
     def score_customers(self) -> None:
@@ -168,7 +168,7 @@ class ConsoleApp:
             print(f"\n{GREEN}Risk scores computed{WHITE}")
 
         except Exception as e:
-            print(f"{RED}Error: {e}\nYOU MAY TRY TO RUN THE PREVIOUS STEP(S) {WHITE}")
+            print(f"{RED}YOU NEED TO RUN STEP (3. Build Features) FIRST!!{WHITE}")
 
 
     def flag_transactions(self) -> None:
@@ -181,7 +181,7 @@ class ConsoleApp:
             print(f"\n{GREEN}Fraudulent transactions extracted{WHITE}")
 
         except Exception as e:
-            print(f"{RED}Error: {e}\nYOU MAY TRY TO RUN THE PREVIOUS STEP(S) {WHITE}")
+            print(f"{RED}YOU NEED TO RUN STEP (2. Clean & Validate) FIRST!!{WHITE}")
 
 
     def export_report(self) -> None:
@@ -194,7 +194,7 @@ class ConsoleApp:
             self.generated_report = True
 
         except Exception as e:
-            print(f"{RED}Error: {e}\nYOU MAY TRY TO RUN THE PREVIOUS STEP(S) {WHITE}")
+            print(f"{RED}YOU NEED TO RUN STEP (4. Score Customers) FIRST!!{WHITE}")
 
 
     def display_summary(self) -> None:
@@ -207,7 +207,7 @@ class ConsoleApp:
                 print(f.read())
 
         except Exception as e:
-            print(f"{RED}Error: {e}\nYOU MAY TRY TO RUN THE PREVIOUS STEP(S) {WHITE}")
+            print(f"{RED}YOU NEED TO RUN STEP (6. Export Reports) FIRST!!{WHITE}")
 
 
     def exit_app(self) -> None:
