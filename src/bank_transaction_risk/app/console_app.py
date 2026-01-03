@@ -2,9 +2,7 @@ import os
 import sys
 import tty
 import termios
-from typing import Callable, List
 from pathlib import Path
-import pandas as pd
 from colorama import Fore
 
 from bank_transaction_risk.data import DataManager, TransactionCleaner
