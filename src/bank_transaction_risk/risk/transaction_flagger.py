@@ -58,6 +58,7 @@ class TransactionFlagger:
         """
         if output_path is None:
             output_path = Path(__file__).parent.parent.parent.parent / "reports" / "flagged_transactions.csv"
+            output_path.parent.mkdir(parents=True, exist_ok=True)
             output_path = str(output_path)
 
         if self.df.empty:

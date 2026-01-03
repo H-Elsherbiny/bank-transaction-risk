@@ -43,6 +43,7 @@ class ReportGenerator:
         """
         if output_path is None:
             output_path = Path(__file__).parent.parent.parent.parent / "reports" / "report.txt"
+            output_path.parent.mkdir(parents=True, exist_ok=True)
             output_path = str(output_path)
         
         if not output_path.endswith(".txt"):
