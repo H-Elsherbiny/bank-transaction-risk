@@ -122,7 +122,14 @@ class ConsoleApp:
             self.df = manager.load_transactions(path)
             print(f"\n\n{GREEN}Transactions are loaded sucessfully{WHITE}")
         except Exception as e:
+            self.df = None
             print(f"{RED}{e}{WHITE}")
+
+        finally:
+            self.cleaned_df = None
+            self.features_df = None
+            self.risk_score_df = None
+            self.generated_report = False
 
 
     def clean_dataset(self) -> None:
@@ -130,7 +137,7 @@ class ConsoleApp:
         
         try:
             tc = TransactionCleaner(self.df)
-            self.df = tc.clean()
+            self.cleaned_df = tc.clean()
             tc.save_processed_data()
             print(f"\n{GREEN}Transactions cleaned successfully{WHITE}")
 
@@ -142,7 +149,7 @@ class ConsoleApp:
         print("Building customer features...\n")
         
         try:
-            builder = FeaturesBuilder(self.df)
+            builder = FeaturesBuilder(self.cleaned_df)
             self.features_df = builder.engineer()
             builder.save_featured_data()
             print(f"\n{GREEN}Features generated{WHITE}")
@@ -168,7 +175,7 @@ class ConsoleApp:
         print("Flagging fraudulent transactions...\n")
         
         try:
-            txn_flagger = TransactionFlagger(self.df)
+            txn_flagger = TransactionFlagger(self.cleaned_df)
             txn_flagger.extract_flagged_transactions()
             txn_flagger.save_flagged_transactions()
             print(f"\n{GREEN}Fraudulent transactions extracted{WHITE}")
@@ -184,6 +191,7 @@ class ConsoleApp:
             rp = ReportGenerator(self.risk_score_df)
             rp.generate()
             print(f"\n{GREEN}report.txt generated{WHITE}")
+            self.generated_report = True
 
         except Exception as e:
             print(f"{RED}Error: {e}\nYOU MAY TRY TO RUN THE PREVIOUS STEP(S) {WHITE}")
@@ -193,6 +201,7 @@ class ConsoleApp:
         print(f"{BLUE}Displaying Summary Screen{WHITE}\n\n")
 
         try:
+            assert self.generated_report
             path = Path(__file__).parent.parent.parent.parent / "reports" / "report.txt"
             with open(path, 'r') as f:
                 print(f.read())
